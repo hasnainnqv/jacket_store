@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-anton);
+  --color-ink: #070708;
+  --color-paper: #f3f1ea;
+  --color-volt: #d6ff3f;
+  --color-sale: #ff4d3a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans), sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+}
+
+.field {
+  margin-top: 0.55rem;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, white 22%, transparent);
+  background: transparent;
+  padding: 0.7rem 0;
+  color: var(--color-paper);
+  outline: none;
+}
+
+.field:focus {
+  border-bottom-color: var(--color-volt);
+}
+
+.volt-btn {
+  display: inline-flex;
+  height: 3.25rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-volt);
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.volt-btn:hover {
+  background: #e9ff86;
+}
+
+.ghost-btn {
+  border: 1px solid color-mix(in srgb, white 25%, transparent);
+  padding: 0.45rem 0.8rem;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ghost-btn:hover {
+  border-color: var(--color-volt);
+  color: var(--color-volt);
+}
+
+.marquee {
+  width: max-content;
+  animation: ticker 22s linear infinite;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
