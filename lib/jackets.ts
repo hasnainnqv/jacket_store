@@ -10,7 +10,7 @@ export type Jacket = {
   inStock: boolean;
   note: string;
   /** Drop photo paths here later, e.g. ["/jackets/black-front.jpg"]. */
-  photos: ["/jacket_3_open.png" | "/jacket_3_closed.png"];
+  photos: ["lib/jacket_3_open.png" | "lib/jacket_3_closed.png"];
 };
 
 export const PRODUCT_NAME = "Nike Windrunner Jacket";
@@ -29,7 +29,7 @@ export const jackets: Jacket[] = [
     salePrice: 16900,
     inStock: true,
     note: "Matte black shell, volt sleeve flash. The only color still on the rail.",
-    photos: [],
+    photos: ["lib/jacket_3_open.png", "lib/jacket_3_closed.png"],
   },
   {
     id: "red",
@@ -42,7 +42,7 @@ export const jackets: Jacket[] = [
     salePrice: 16900,
     inStock: false,
     note: "Game-day red. Sold through — still here so you can turn it and look.",
-    photos: [],
+    photos: ["lib/jacket_3_open.png", "lib/jacket_3_closed.png"],
   },
   {
     id: "navy",
@@ -55,7 +55,7 @@ export const jackets: Jacket[] = [
     salePrice: 17500,
     inStock: false,
     note: "Deep navy for late trains and early miles. Out of stock.",
-    photos: [],
+    photos: ["lib/jacket_3_open.png", "lib/jacket_3_closed.png"],
   },
 ];
 
