@@ -10,7 +10,7 @@ export type Jacket = {
   inStock: boolean;
   note: string;
   /** Drop photo paths here later, e.g. ["/jackets/black-front.jpg"]. */
-  photos: string[];
+  photos: ["/jacket_3_open.png" | "/jacket_3_closed.png"];
 };
 
 export const PRODUCT_NAME = "Nike Windrunner Jacket";
