@@ -14,11 +14,11 @@ function Sleeve({ side, jacket }: { side: 1 | -1; jacket: Jacket }) {
     <group position={[side * 0.68, 0.48, 0]} rotation={[0.08, 0, side * -0.42]}>
       <mesh position={[0, -0.52, 0]} castShadow>
         <boxGeometry args={[0.3, 1.02, 0.3]} />
-        <Cloth color={jacket.shell} />
+        <Cloth color={jacket.panel} />
       </mesh>
-      <mesh position={[side * 0.16, -0.28, 0]}>
-        <boxGeometry args={[0.035, 0.62, 0.32]} />
-        <meshStandardMaterial color={jacket.stripe} roughness={0.45} />
+      <mesh position={[side * 0.16, -0.22, 0]}>
+        <boxGeometry args={[0.04, 0.72, 0.32]} />
+        <meshStandardMaterial color={jacket.shell} roughness={0.55} />
       </mesh>
       <mesh position={[0, -1.05, 0]}>
         <boxGeometry args={[0.32, 0.12, 0.32]} />
@@ -30,18 +30,26 @@ function Sleeve({ side, jacket }: { side: 1 | -1; jacket: Jacket }) {
 
 function JacketModel({ jacket }: { jacket: Jacket }) {
   return (
-    <group position={[0, -0.15, 0]} rotation={[0, 0.5, 0]}>
-      <mesh position={[0, 0.05, 0]} castShadow>
-        <boxGeometry args={[1.16, 1.48, 0.34]} />
+    <group position={[0, -0.05, 0]} rotation={[0, 0.45, 0]} scale={0.82}>
+      <mesh position={[0, -0.28, 0]} castShadow>
+        <boxGeometry args={[1.16, 0.86, 0.34]} />
+        <Cloth color={jacket.panel} />
+      </mesh>
+      <mesh position={[0, 0.32, 0.01]} castShadow>
+        <boxGeometry args={[1.18, 0.42, 0.36]} />
         <Cloth color={jacket.shell} />
       </mesh>
       <mesh position={[0, 0.62, 0]} castShadow>
         <boxGeometry args={[1.48, 0.28, 0.38]} />
-        <Cloth color={jacket.shell} />
+        <Cloth color={jacket.panel} />
       </mesh>
       <mesh position={[0, 1.02, -0.04]} castShadow>
         <boxGeometry args={[0.72, 0.4, 0.46]} />
-        <Cloth color={jacket.shell} />
+        <Cloth color={jacket.panel} />
+      </mesh>
+      <mesh position={[0.34, 0.32, 0.2]} rotation={[0, 0, -0.35]}>
+        <boxGeometry args={[0.28, 0.045, 0.02]} />
+        <meshStandardMaterial color="#1a1a1a" roughness={0.4} />
       </mesh>
       <mesh position={[0, 0.98, 0.16]}>
         <boxGeometry args={[0.42, 0.22, 0.08]} />
@@ -89,8 +97,8 @@ export default function JacketStage({ jacket }: { jacket: Jacket }) {
   }, []);
 
   return (
-    <Canvas camera={{ position: [1.15, 0.45, 3.55], fov: 34 }} dpr={[1, 1.75]}>
-      <color attach="background" args={["#e6e0d4"]} />
+    <Canvas camera={{ position: [1.7, 0.15, 5.4], fov: 32 }} dpr={[1, 1.75]}>
+      <color attach="background" args={["#101114"]} />
       <ambientLight intensity={0.85} />
       <directionalLight position={[3, 4, 4]} intensity={2.1} />
       <directionalLight position={[-3, 2, -2]} intensity={0.7} />
@@ -103,8 +111,8 @@ export default function JacketStage({ jacket }: { jacket: Jacket }) {
         enablePan={false}
         minPolarAngle={Math.PI / 2.8}
         maxPolarAngle={Math.PI / 1.75}
-        minDistance={2.8}
-        maxDistance={5.5}
+        minDistance={3.6}
+        maxDistance={7.2}
       />
     </Canvas>
   );

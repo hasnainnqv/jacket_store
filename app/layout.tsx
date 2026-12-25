@@ -14,9 +14,9 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Runhouse — Nike Windrunner Jackets",
+  title: "Runhouse — Nike Yellow Black Jacket",
   description:
-    "Three Nike Windrunner jackets in Pakistani rupees. Black is in stock. University Red and Midnight Navy are out of stock.",
+    "One Nike yellow and black jacket in Pakistani rupees. Turn the 3D view or look through the photos.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
