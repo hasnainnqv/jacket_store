@@ -44,7 +44,7 @@ export const jacket: Jacket = {
   stripe: "#f0c31a",
   zipper: "#111214",
   originalPrice: 7950,
-  salePrice: 4599,
+  salePrice: 3899,
   inStock: true,
   note: "Yellow front, black back, color-block sleeves. Turn the 3D shell, or step through the photos of this one jacket.",
 };
